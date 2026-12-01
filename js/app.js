@@ -11,7 +11,7 @@
   const Sound = window.LuckySound;
 
   const MAX_HINTS = 3;
-  const MAX_MISTAKES = 3;
+  const MAX_MISTAKES = 5;
 
   // ==================== APPLICATION STATE ====================
   let game = null;
@@ -1203,6 +1203,7 @@
 
     if (saved && (saved.status === 'ready' || saved.status === 'playing' || saved.status === 'paused')) {
       game = saved;
+      game.maxMistakes = MAX_MISTAKES;
       // Never auto-start timer on page open: wait behind Gaussian blur until user clicks Start / Continue
       const hasAnyMove = game.board.some((v, idx) => game.puzzle[idx] === 0 && (v !== 0 || (game.notes[idx] && game.notes[idx].length > 0)));
       if (game.status === 'ready' || (game.elapsedSec === 0 && !hasAnyMove)) {

@@ -223,7 +223,7 @@
     }
     raw.elapsedSec = Math.max(0, Number(raw.elapsedSec) || 0);
     raw.mistakes = Math.max(0, Number(raw.mistakes) || 0);
-    raw.maxMistakes = Math.max(1, Number(raw.maxMistakes) || 3);
+    raw.maxMistakes = Math.max(1, Number(raw.maxMistakes) || 5);
     raw.hintsLeft = Math.max(0, typeof raw.hintsLeft === 'number' ? raw.hintsLeft : 3);
     raw.hintsUsed = Math.max(0, Number(raw.hintsUsed) || 0);
     return raw;
