@@ -1136,27 +1136,32 @@ button {
 
 .zzz-float {
   position: absolute;
-  right: 8px;
-  top: -10px;
+  left: 24%;
+  right: auto;
+  top: -22px;
   display: inline-flex;
   align-items: flex-end;
   gap: 2px;
   font-family: var(--font-mono);
   font-weight: 900;
   color: #3d322a;
+  line-height: 1;
   pointer-events: none;
 }
 
 .zzz-float span:nth-child(1) {
   font-size: 12px;
+  margin-bottom: 0;
   animation: zzzRise 2.4s ease-in-out infinite 0s;
 }
 .zzz-float span:nth-child(2) {
   font-size: 15px;
+  margin-bottom: 3px;
   animation: zzzRise 2.4s ease-in-out infinite 0.45s;
 }
 .zzz-float span:nth-child(3) {
   font-size: 19px;
+  margin-bottom: 7px;
   animation: zzzRise 2.4s ease-in-out infinite 0.9s;
 }
 
@@ -2046,13 +2051,15 @@ button {
   }
 
   .mobile-sleep-dog .zzz-float {
-    right: 4px;
-    top: -11px;
+    left: 24%;
+    right: auto;
+    top: -14px;
+    gap: 1.5px;
   }
 
-  .mobile-sleep-dog .zzz-float span:nth-child(1) { font-size: 9px; }
-  .mobile-sleep-dog .zzz-float span:nth-child(2) { font-size: 11px; }
-  .mobile-sleep-dog .zzz-float span:nth-child(3) { font-size: 13px; }
+  .mobile-sleep-dog .zzz-float span:nth-child(1) { font-size: 9px; margin-bottom: 0; }
+  .mobile-sleep-dog .zzz-float span:nth-child(2) { font-size: 11px; margin-bottom: 2px; }
+  .mobile-sleep-dog .zzz-float span:nth-child(3) { font-size: 13px; margin-bottom: 4px; }
 
   .footer-grass {
     margin-top: auto;
