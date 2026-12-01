@@ -27,6 +27,7 @@
 
   // ==================== DOM REFERENCES ====================
   const el = {
+    boardFrame: document.getElementById('boardFrame'),
     board: document.getElementById('sudokuBoard'),
     numpad: document.getElementById('numpad'),
     timerDisplay: document.getElementById('timerDisplay'),
@@ -197,10 +198,12 @@
   }
 
   // ==================== GAME LIFECYCLE ====================
-  function createFreshGame(difficultyKey) {
+  function createFreshGame(difficultyKey, options) {
+    const autoStart = Boolean(options && options.autoStart);
     const diff = Engine.DIFFICULTIES[difficultyKey] ? difficultyKey : 'medium';
     const generated = Engine.generatePuzzle(diff);
 
+    stopTimer();
     game = {
       id: `g_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
       difficulty: generated.difficulty,
@@ -215,7 +218,7 @@
       hintsLeft: MAX_HINTS,
       hintsUsed: 0,
       undoStack: [],
-      status: 'playing', // 'playing' | 'paused' | 'won' | 'lost'
+      status: autoStart ? 'playing' : 'ready', // 'ready' | 'playing' | 'paused' | 'won' | 'lost'
       createdAt: Date.now(),
       updatedAt: Date.now(),
     };
@@ -225,7 +228,9 @@
     notesMode = false;
     stats = Store.markTodayPlayed(stats);
     Store.saveGame(game);
-    startTimer();
+    if (autoStart) {
+      startTimer();
+    }
     renderAll();
   }
 
@@ -246,7 +251,9 @@
   }
 
   function hasUnfinishedProgress() {
-    if (!game || game.status === 'won' || game.status === 'lost') return false;
+    if (!game || game.status === 'ready' || game.status === 'won' || game.status === 'lost') {
+      return false;
+    }
     if (game.elapsedSec >= 10) return true;
     for (let i = 0; i < 81; i++) {
       if (game.puzzle[i] === 0 && (game.board[i] !== 0 || game.notes[i].length > 0)) {
@@ -261,10 +268,10 @@
     if (hasUnfinishedProgress()) {
       const diffLabel = Engine.DIFFICULTIES[diff].label;
       el.confirmDesc.textContent = `当前棋盘还有未完成的进度，要放弃并开始一局新的「${diffLabel}」数独吗？`;
-      pendingConfirmAction = () => createFreshGame(diff);
+      pendingConfirmAction = () => createFreshGame(diff, { autoStart: false });
       openModal('confirmModal');
     } else {
-      createFreshGame(diff);
+      createFreshGame(diff, { autoStart: false });
     }
   }
 
@@ -289,7 +296,17 @@
 
   function togglePause(forceState) {
     if (!game || game.status === 'won' || game.status === 'lost') {
-      createFreshGame(game ? game.difficulty : 'medium');
+      createFreshGame(game ? game.difficulty : 'medium', { autoStart: true });
+      return;
+    }
+
+    // If waiting on the initial Gaussian-blurred start screen, start the game!
+    if (game.status === 'ready') {
+      if (forceState === true) return;
+      game.status = 'playing';
+      startTimer();
+      Store.saveGame(game);
+      renderControls();
       return;
     }
 
@@ -348,11 +365,7 @@
   }
 
   function handleDigitInput(digit) {
-    if (!game) return;
-    if (game.status === 'paused') {
-      togglePause(false);
-    }
-    if (game.status !== 'playing') return;
+    if (!game || game.status !== 'playing') return;
     if (selectedIdx < 0 || selectedIdx > 80) {
       showToast('先点选一个空格再填数字哦～');
       return;
@@ -749,15 +762,28 @@
       el.mistakesWrap.classList.remove('warn');
     }
 
-    // Pause Overlay & Continue/Pause Button
+    // Ready / Pause Blur Overlay & Primary Start/Continue/Pause Button
+    const isReady = game.status === 'ready';
     const isPaused = game.status === 'paused';
+    const isBlurred = isReady || isPaused;
     const isFinished = game.status === 'won' || game.status === 'lost';
-    el.pauseOverlay.classList.toggle('hidden', !isPaused);
-    el.pauseOverlay.setAttribute('aria-hidden', String(!isPaused));
+
+    el.boardFrame.classList.toggle('is-blurred', isBlurred);
+    el.pauseOverlay.classList.toggle('hidden', !isBlurred);
+    el.pauseOverlay.setAttribute('aria-hidden', String(!isBlurred));
+
+    if (isReady) {
+      el.overlayResumeBtn.textContent = '▶ 开始游戏';
+    } else if (isPaused) {
+      el.overlayResumeBtn.textContent = '▶ 继续游戏';
+    }
 
     if (isFinished) {
       el.continueBtnIcon.textContent = '▶';
       el.continueBtnLabel.textContent = '再来一局';
+    } else if (isReady) {
+      el.continueBtnIcon.textContent = '▶';
+      el.continueBtnLabel.textContent = '开始游戏';
     } else if (isPaused) {
       el.continueBtnIcon.textContent = '▶';
       el.continueBtnLabel.textContent = '继续游戏';
@@ -895,7 +921,7 @@
     });
     el.timerPauseBtn.addEventListener('click', () => {
       Sound.click();
-      if (game && (game.status === 'playing' || game.status === 'paused')) {
+      if (game && (game.status === 'ready' || game.status === 'playing' || game.status === 'paused')) {
         togglePause();
       }
     });
@@ -909,7 +935,7 @@
       btn.addEventListener('click', () => {
         Sound.click();
         const target = btn.dataset.difficulty;
-        if (game && game.difficulty === target && game.status === 'playing') {
+        if (game && game.difficulty === target && (game.status === 'playing' || game.status === 'ready')) {
           showToast(`当前已经是「${Engine.DIFFICULTIES[target].label}」难度啦～`, 1400);
           return;
         }
@@ -1061,7 +1087,7 @@
     el.winPlayAgainBtn.addEventListener('click', () => {
       Sound.click();
       closeModal('winModal');
-      createFreshGame(game ? game.difficulty : 'medium');
+      createFreshGame(game ? game.difficulty : 'medium', { autoStart: true });
     });
 
     // Lose modal actions
@@ -1072,7 +1098,7 @@
     });
     el.loseNewGameBtn.addEventListener('click', () => {
       closeModal('loseModal');
-      createFreshGame(game ? game.difficulty : 'medium');
+      createFreshGame(game ? game.difficulty : 'medium', { autoStart: false });
     });
 
     // Confirm modal actions
@@ -1144,6 +1170,7 @@
       else if (e.key === 'ArrowRight' || lower === 'd') dc = 1;
 
       if (dr !== 0 || dc !== 0) {
+        if (!game || game.status !== 'playing') return;
         e.preventDefault();
         if (selectedIdx < 0) selectedIdx = 40;
         const r = (Engine.ROW[selectedIdx] + dr + 9) % 9;
@@ -1174,16 +1201,20 @@
     stats = Store.markTodayPlayed(stats);
     const saved = Store.loadGame();
 
-    if (saved && (saved.status === 'playing' || saved.status === 'paused')) {
+    if (saved && (saved.status === 'ready' || saved.status === 'playing' || saved.status === 'paused')) {
       game = saved;
-      // Restore paused state if user previously paused; otherwise resume seamlessly
-      selectedIdx = findInitialFocusCell(game.board);
-      renderAll();
-      if (game.status === 'playing') {
-        startTimer();
+      // Never auto-start timer on page open: wait behind Gaussian blur until user clicks Start / Continue
+      const hasAnyMove = game.board.some((v, idx) => game.puzzle[idx] === 0 && (v !== 0 || (game.notes[idx] && game.notes[idx].length > 0)));
+      if (game.status === 'ready' || (game.elapsedSec === 0 && !hasAnyMove)) {
+        game.status = 'ready';
+      } else {
+        game.status = 'paused';
       }
+      selectedIdx = findInitialFocusCell(game.board);
+      Store.saveGame(game);
+      renderAll();
     } else {
-      createFreshGame('medium');
+      createFreshGame('medium', { autoStart: false });
     }
   }
 

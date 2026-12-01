@@ -691,6 +691,14 @@ button {
   grid-template-rows: repeat(9, 1fr);
   width: 100%;
   height: 100%;
+  transition: filter 0.24s ease, transform 0.24s ease;
+}
+
+.board-frame.is-blurred .sudoku-board {
+  filter: blur(8px);
+  transform: scale(1.02);
+  pointer-events: none;
+  user-select: none;
 }
 
 .cell {
@@ -817,37 +825,24 @@ button {
   border-radius: 3px;
 }
 
-/* Pause Overlay */
+/* Ready / Pause Gaussian Blur Overlay */
 .board-overlay {
   position: absolute;
   inset: 0;
   z-index: 10;
-  background: rgba(253, 251, 243, 0.96);
-  backdrop-filter: blur(4px);
+  background: rgba(253, 251, 243, 0.36);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
   padding: 20px;
-  text-align: center;
-}
-
-.overlay-dog {
-  width: 108px;
-  height: auto;
-}
-
-.overlay-title {
-  font-size: 17px;
-  font-weight: 800;
-  color: var(--ink);
 }
 
 .overlay-resume-btn {
   width: auto;
-  min-width: 172px;
-  padding: 11px 24px;
+  min-width: 176px;
+  padding: 13px 28px;
 }
 
 /* 1-9 Number Pad */
