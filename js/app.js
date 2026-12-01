@@ -93,6 +93,7 @@
 
     // Win Modal
     winModal: document.getElementById('winModal'),
+    winLuckyPortrait: document.getElementById('winLuckyPortrait'),
     winLucky: document.getElementById('winLucky'),
     winNewBestBadge: document.getElementById('winNewBestBadge'),
     winSubtitle: document.getElementById('winSubtitle'),
@@ -885,16 +886,27 @@
   }
 
   // ==================== MODALS ====================
+  function showWinLucky() {
+    const poster = el.winLucky.cloneNode();
+    poster.addEventListener('error', () => {
+      poster.alt = 'Lucky';
+      poster.src = './assets/lucky/lucky-idle.png';
+    }, { once: true });
+    el.winLuckyPortrait.replaceChildren(poster);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const animation = el.winLucky.cloneNode();
+    animation.removeAttribute('id');
+    animation.onload = () => poster.replaceWith(animation);
+    animation.src = './assets/lucky/lucky-win.gif';
+  }
+
   function openModal(id) {
     const modal = document.getElementById(id);
     if (!modal) return;
     if (id === 'recordsModal') renderRecordsModal();
     if (id === 'menuModal') renderSettingsModal();
-    if (id === 'winModal') {
-      el.winLucky.src = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        ? './assets/lucky/lucky-win.png'
-        : './assets/lucky/lucky-win.gif';
-    }
+    if (id === 'winModal') showWinLucky();
     modal.classList.remove('hidden');
   }
 
