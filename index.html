@@ -478,10 +478,10 @@
   <div class="modal-backdrop hidden" id="winModal" role="dialog" aria-modal="true" aria-labelledby="winModalTitle">
     <div class="modal-card modal-celebrate">
       <div class="modal-body center-body">
-        <img src="./assets/collie-sit.png" alt="欢呼的 Lucky" class="sprite modal-dog-lg" />
+        <img id="winLucky" src="./assets/lucky/lucky-win.png" width="320" height="288" alt="Lucky 搭着双爪，开心地看着你" class="sprite modal-dog-lg" />
         <div class="win-badge hidden" id="winNewBestBadge">🎉 刷新最佳纪录！</div>
         <h3 id="winModalTitle" class="win-title">太棒啦！成功通关！</h3>
-        <p class="win-subtitle" id="winSubtitle">Lucky 疯狂摇尾巴为你点赞～</p>
+        <p class="win-subtitle" id="winSubtitle">Lucky 探出头来，冲你笑了！</p>
 
         <div class="win-stats-row">
           <div class="win-stat">
@@ -510,13 +510,19 @@
   <div class="modal-backdrop hidden" id="loseModal" role="dialog" aria-modal="true" aria-labelledby="loseModalTitle">
     <div class="modal-card">
       <div class="modal-body center-body">
-        <img src="./assets/collie-peek.png" alt="安慰你的 Lucky" class="sprite modal-dog-md" />
-        <h3 id="loseModalTitle" class="win-title">哎呀，失误满 3 次啦</h3>
-        <p class="win-subtitle">别灰心～ Lucky 偷偷再送你一次机会，或者重新来过！</p>
-        <div class="modal-actions-col">
-          <button type="button" class="btn btn-primary" id="secondChanceBtn">💖 接受 Lucky 续命（继续本局）</button>
-          <button type="button" class="btn btn-secondary" id="restartSameBtn">🔄 重玩这一题</button>
-          <button type="button" class="btn btn-secondary" id="loseNewGameBtn">✨ 开启新游戏</button>
+        <h3 id="loseModalTitle" class="win-title">Lucky 给你叼来了爱心</h3>
+        <p class="win-subtitle">失误次数已满，收下爱心就能再试一次。</p>
+        <div class="revive-gift">
+          <div class="revive-portrait">
+            <img class="sprite revive-holding" src="./assets/lucky/lucky-revive.webp" alt="Lucky 用嘴角叼着一颗红色布心" />
+            <img class="sprite revive-smile" src="./assets/lucky/lucky-win.png" alt="" />
+            <img class="sprite revive-heart" id="reviveHeart" src="./assets/lucky/lucky-cloth-heart.png" alt="" />
+          </div>
+          <button type="button" class="btn btn-primary" id="secondChanceBtn">收下爱心，继续本局</button>
+        </div>
+        <div class="modal-actions-row revive-alternatives">
+          <button type="button" class="btn btn-secondary" id="restartSameBtn">重玩这一题</button>
+          <button type="button" class="btn btn-secondary" id="loseNewGameBtn">开启新游戏</button>
         </div>
       </div>
     </div>

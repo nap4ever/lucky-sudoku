@@ -1614,9 +1614,67 @@ button {
   height: auto;
 }
 
-.modal-dog-md {
-  width: 96px;
-  height: auto;
+.revive-gift {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  padding-top: 8px;
+  background: radial-gradient(ellipse at 50% 68%, #fae5d7 0, transparent 65%);
+}
+
+.revive-portrait {
+  position: relative;
+  width: 156px;
+  height: 140px;
+}
+
+.revive-holding, .revive-smile {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.revive-heart {
+  position: absolute;
+  z-index: 1;
+  left: 55.2%;
+  top: 63%;
+  width: 20.4%;
+}
+
+.revive-heart, .revive-smile { visibility: hidden; }
+.is-receiving .revive-holding { visibility: hidden; }
+.is-receiving .revive-smile, .is-receiving .revive-heart { visibility: visible; }
+
+.is-receiving .revive-smile {
+  transform-origin: center bottom;
+  animation: luckyRelease 420ms ease-out;
+}
+
+.is-receiving .revive-heart {
+  animation: clothHeartDrop 850ms linear both;
+}
+
+@keyframes luckyRelease {
+  0%, 100% { transform: none; }
+  32% { transform: translateY(3px) rotate(2deg); }
+}
+
+@keyframes clothHeartDrop {
+  0% { transform: none; }
+  24% { transform: translate(-5px, -6px) rotate(-8deg); }
+  50% { transform: translate(-13px, 12px) rotate(-2deg); }
+  71% { transform: translate(-23px, 41px) rotate(5deg) scale(.85); }
+  84% { transform: translate(-24px, 36px) scale(.7); opacity: 1; }
+  100% { transform: translate(-24px, 50px) scale(.3); opacity: 0; }
+}
+
+.revive-alternatives .btn { font-size: 15px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .is-receiving .revive-heart, .is-receiving .revive-smile { animation: none; }
+  .is-receiving .revive-heart { visibility: hidden; }
 }
 
 .win-badge {
@@ -1671,14 +1729,6 @@ button {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
-  width: 100%;
-  margin-top: 4px;
-}
-
-.modal-actions-col {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
   width: 100%;
   margin-top: 4px;
 }

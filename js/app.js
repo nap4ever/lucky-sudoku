@@ -92,6 +92,7 @@
 
     // Win Modal
     winModal: document.getElementById('winModal'),
+    winLucky: document.getElementById('winLucky'),
     winNewBestBadge: document.getElementById('winNewBestBadge'),
     winSubtitle: document.getElementById('winSubtitle'),
     winDiff: document.getElementById('winDiff'),
@@ -102,6 +103,7 @@
 
     // Lose Modal
     loseModal: document.getElementById('loseModal'),
+    reviveHeart: document.getElementById('reviveHeart'),
     secondChanceBtn: document.getElementById('secondChanceBtn'),
     restartSameBtn: document.getElementById('restartSameBtn'),
     loseNewGameBtn: document.getElementById('loseNewGameBtn'),
@@ -597,8 +599,8 @@
     el.winNewBestBadge.classList.toggle('hidden', !(outcome.isNewBest || outcome.isDiffBest));
     el.winSubtitle.textContent =
       game.mistakes === 0
-        ? '零失误完美通关！Lucky 疯狂摇尾巴给你点赞～'
-        : `完成啦！共失误 ${game.mistakes} 次，Lucky 给你比个小心心❤`;
+        ? '零失误完美通关！Lucky 探出头来，冲你笑了！'
+        : `完成啦！共失误 ${game.mistakes} 次，Lucky 为你高兴！`;
 
     setTimeout(() => openModal('winModal'), 360);
   }
@@ -610,10 +612,11 @@
     stats = Store.recordLoss(stats);
     renderAll();
     openModal('loseModal');
+    el.secondChanceBtn.focus({ preventScroll: true });
   }
 
-  function acceptSecondChance() {
-    if (!game) return;
+  async function acceptSecondChance() {
+    if (game?.status !== 'lost') return;
     // Clear any currently wrong cells so she has a clean slate, grant 1 extra chance
     for (let i = 0; i < 81; i++) {
       if (game.board[i] !== 0 && game.board[i] !== game.solution[i]) {
@@ -623,9 +626,20 @@
     game.mistakes = Math.max(0, game.maxMistakes - 1);
     game.status = 'playing';
     Store.saveGame(game);
+    const resumedGame = game;
+    Sound.click();
+    el.loseModal.classList.add('is-receiving');
+    const actions = [el.secondChanceBtn, el.restartSameBtn, el.loseNewGameBtn];
+    actions.forEach(button => { button.disabled = true; });
+    const drop = el.reviveHeart.getAnimations?.()[0];
+    if (drop) await drop.finished.catch(() => {});
     closeModal('loseModal');
+    el.loseModal.classList.remove('is-receiving');
+    actions.forEach(button => { button.disabled = false; });
+    if (game !== resumedGame || game.status !== 'playing') return;
     startTimer();
     renderAll();
+    cellNodes[selectedIdx]?.focus({ preventScroll: true });
     if (window.innerWidth < 860) showToast('已续命，可以继续本局', 1800);
   }
 
@@ -850,6 +864,11 @@
     if (!modal) return;
     if (id === 'recordsModal') renderRecordsModal();
     if (id === 'menuModal') renderSettingsModal();
+    if (id === 'winModal') {
+      el.winLucky.src = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? './assets/lucky/lucky-win.png'
+        : './assets/lucky/lucky-win.gif';
+    }
     modal.classList.remove('hidden');
   }
 
@@ -938,7 +957,7 @@
     });
     document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
       backdrop.addEventListener('click', (e) => {
-        if (e.target === backdrop) {
+        if (e.target === backdrop && !backdrop.classList.contains('is-receiving')) {
           backdrop.classList.add('hidden');
         }
       });
@@ -1075,6 +1094,7 @@
       if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
 
       if (e.key === 'Escape') {
+        if (el.loseModal.classList.contains('is-receiving')) return;
         document.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.add('hidden'));
         return;
       }
