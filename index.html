@@ -2,232 +2,549 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#1e293b" />
-  <title>Lucky Sudoku - GitHub Pages 测试页</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --success: #22c55e;
-      --success-bg: rgba(34, 197, 94, 0.14);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      min-height: 100dvh;
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
-      background: radial-gradient(circle at top, #1e293b 0%, var(--bg) 65%);
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px 16px;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .card {
-      width: 100%;
-      max-width: 420px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px 20px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--success-bg);
-      color: #86efac;
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--success);
-      box-shadow: 0 0 8px var(--success);
-    }
-
-    .hero {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-
-    .pixel-dog {
-      width: 56px;
-      height: 56px;
-      flex-shrink: 0;
-      background: #0f172a;
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      image-rendering: pixelated;
-    }
-
-    h1 {
-      font-size: 22px;
-      line-height: 1.25;
-      letter-spacing: 0.2px;
-    }
-
-    .subtitle {
-      margin-top: 4px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .info-list {
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      display: grid;
-      gap: 10px;
-      font-size: 13px;
-      margin-bottom: 18px;
-    }
-
-    .info-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .label {
-      color: var(--muted);
-      flex-shrink: 0;
-    }
-
-    .value {
-      text-align: right;
-      word-break: break-all;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 12px;
-      color: #e2e8f0;
-    }
-
-    .btn {
-      width: 100%;
-      appearance: none;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #38bdf8, #2563eb);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 600;
-      padding: 13px 16px;
-      cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.12s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-      opacity: 0.92;
-    }
-
-    .tip {
-      margin-top: 14px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#c8e3fc" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="边牧数独" />
+  <meta name="description" content="边牧数独 Border Collie Sudoku —— 可爱的像素风边牧数独小游戏，支持手机和电脑浏览器，自动记录你的每一局战绩。" />
+  <title>边牧数独 · Border Collie Sudoku</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <main class="card">
-    <div class="badge">
-      <span class="dot"></span>
-      <span>GitHub Pages 访问正常</span>
-    </div>
-
-    <div class="hero">
-      <div class="pixel-dog" aria-hidden="true">
-        <!-- Pixel-art Border Collie (Lucky) inline SVG, zero external requests -->
-        <svg width="40" height="40" viewBox="0 0 10 10" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
-          <rect x="1" y="1" width="2" height="2" fill="#0f172a"/>
-          <rect x="7" y="1" width="2" height="2" fill="#0f172a"/>
-          <rect x="2" y="2" width="6" height="6" fill="#111827"/>
-          <rect x="4" y="2" width="2" height="6" fill="#f8fafc"/>
-          <rect x="3" y="5" width="4" height="3" fill="#f8fafc"/>
-          <rect x="3" y="4" width="1" height="1" fill="#38bdf8"/>
-          <rect x="6" y="4" width="1" height="1" fill="#38bdf8"/>
-          <rect x="4" y="6" width="2" height="1" fill="#0f172a"/>
-          <rect x="4" y="7" width="2" height="1" fill="#fb7185"/>
+  <div class="app-shell">
+    <!-- ==================== HEADER BANNER ==================== -->
+    <header class="hero-banner">
+      <!-- Pixel Sky Clouds (Desktop) -->
+      <div class="sky-clouds" aria-hidden="true">
+        <svg class="cloud cloud-1" viewBox="0 0 64 28" shape-rendering="crispEdges">
+          <rect x="16" y="4" width="24" height="4" fill="#ffffff"/>
+          <rect x="12" y="8" width="36" height="4" fill="#ffffff"/>
+          <rect x="4" y="12" width="52" height="8" fill="#ffffff"/>
+          <rect x="8" y="20" width="44" height="4" fill="#e6f2ff"/>
+          <rect x="16" y="0" width="24" height="4" fill="#9bc0e6"/>
+          <rect x="12" y="4" width="4" height="4" fill="#9bc0e6"/>
+          <rect x="40" y="4" width="8" height="4" fill="#9bc0e6"/>
+          <rect x="4" y="8" width="8" height="4" fill="#9bc0e6"/>
+          <rect x="48" y="8" width="8" height="4" fill="#9bc0e6"/>
+          <rect x="0" y="12" width="4" height="8" fill="#9bc0e6"/>
+          <rect x="56" y="12" width="4" height="8" fill="#9bc0e6"/>
+          <rect x="4" y="20" width="4" height="4" fill="#9bc0e6"/>
+          <rect x="52" y="20" width="4" height="4" fill="#9bc0e6"/>
+          <rect x="8" y="24" width="44" height="4" fill="#9bc0e6"/>
+        </svg>
+        <svg class="cloud cloud-2" viewBox="0 0 56 24" shape-rendering="crispEdges">
+          <rect x="12" y="4" width="24" height="4" fill="#ffffff"/>
+          <rect x="4" y="8" width="44" height="8" fill="#ffffff"/>
+          <rect x="8" y="16" width="36" height="4" fill="#e6f2ff"/>
+          <rect x="12" y="0" width="24" height="4" fill="#9bc0e6"/>
+          <rect x="4" y="4" width="8" height="4" fill="#9bc0e6"/>
+          <rect x="36" y="4" width="12" height="4" fill="#9bc0e6"/>
+          <rect x="0" y="8" width="4" height="8" fill="#9bc0e6"/>
+          <rect x="48" y="8" width="4" height="8" fill="#9bc0e6"/>
+          <rect x="4" y="16" width="4" height="4" fill="#9bc0e6"/>
+          <rect x="44" y="16" width="4" height="4" fill="#9bc0e6"/>
+          <rect x="8" y="20" width="36" height="4" fill="#9bc0e6"/>
         </svg>
       </div>
-      <div>
-        <h1>Lucky Sudoku</h1>
-        <p class="subtitle">手机连通性 &amp; 渲染测试页</p>
+
+      <!-- Header Main Row -->
+      <div class="hero-content">
+        <!-- Interactive Lucky -->
+        <div class="hero-dog-wrap">
+          <button type="button" class="dog-pet-btn lucky-animated" id="heroDogBtn" aria-label="摸摸 Lucky">
+            <span class="heart-bubble" aria-hidden="true">❤</span>
+            <span class="sprite hero-dog-img lucky-sprite" aria-hidden="true">
+              <span class="lucky-hand-track"><img class="lucky-hand" src="./assets/lucky/lucky-hand.png" alt="" draggable="false" /></span>
+            </span>
+          </button>
+          <div class="speech-bubble" id="luckySpeech" role="status" aria-live="polite">来玩数独吧！</div>
+        </div>
+
+        <!-- Center Title + Bone Badge -->
+        <div class="hero-title-wrap">
+          <h1 class="game-title">
+            <svg class="paw-icon title-paw" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="7" cy="8.5" r="2.3"/><circle cx="12" cy="6.5" r="2.4"/><circle cx="17" cy="8.5" r="2.3"/>
+              <path d="M12 11c-3.4 0-5.8 2.4-5.8 5.1 0 1.8 1.5 2.9 3.3 2.9 1.1 0 1.8-.4 2.5-.4s1.4.4 2.5.4c1.8 0 3.3-1.1 3.3-2.9 0-2.7-2.4-5.1-5.8-5.1z"/>
+            </svg>
+            <span>边牧数独</span>
+            <svg class="paw-icon title-paw" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="7" cy="8.5" r="2.3"/><circle cx="12" cy="6.5" r="2.4"/><circle cx="17" cy="8.5" r="2.3"/>
+              <path d="M12 11c-3.4 0-5.8 2.4-5.8 5.1 0 1.8 1.5 2.9 3.3 2.9 1.1 0 1.8-.4 2.5-.4s1.4.4 2.5.4c1.8 0 3.3-1.1 3.3-2.9 0-2.7-2.4-5.1-5.8-5.1z"/>
+            </svg>
+          </h1>
+          <div class="bone-badge" aria-label="Border Collie Sudoku">
+            <span class="bone-knob bone-knob-l" aria-hidden="true"></span>
+            <span class="bone-text">Border Collie Sudoku</span>
+            <span class="bone-knob bone-knob-r" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <!-- Right side: Doghouse (Desktop) + Menu/Settings Button -->
+        <div class="hero-right-wrap">
+          <img src="./assets/doghouse.png" alt="小狗屋" class="sprite doghouse-img" />
+          <button type="button" class="menu-btn" id="openMenuBtn" aria-label="菜单与设置" title="设置与帮助">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+              <line x1="4" y1="6.5" x2="20" y2="6.5"/>
+              <line x1="4" y1="12" x2="20" y2="12"/>
+              <line x1="4" y1="17.5" x2="20" y2="17.5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Grass Border along Banner Bottom (Desktop) -->
+      <div class="banner-grass" aria-hidden="true"></div>
+    </header>
+
+    <!-- ==================== MAIN GAME AREA ==================== -->
+    <main class="main-grid">
+      <!-- LEFT COLUMN (Desktop) / TOP CONTROLS (Mobile via display:contents) -->
+      <div class="col-left">
+        <!-- Action Buttons -->
+        <div class="actions-group">
+          <button type="button" class="btn btn-primary" id="continueBtn">
+            <span class="btn-icon" id="continueBtnIcon" aria-hidden="true">▶</span>
+            <span id="continueBtnLabel">继续游戏</span>
+            <svg class="btn-paw-mark" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="7" cy="8.5" r="2.2"/><circle cx="12" cy="6.5" r="2.3"/><circle cx="17" cy="8.5" r="2.2"/>
+              <path d="M12 11c-3.2 0-5.4 2.2-5.4 4.8 0 1.6 1.4 2.6 3.1 2.6 1 0 1.6-.3 2.3-.3s1.3.3 2.3.3c1.7 0 3.1-1 3.1-2.6 0-2.6-2.2-4.8-5.4-4.8z"/>
+            </svg>
+          </button>
+          <button type="button" class="btn btn-secondary" id="newGameBtn">
+            <span class="btn-icon" aria-hidden="true">＋</span>
+            <span>新游戏</span>
+          </button>
+        </div>
+
+        <!-- Difficulty Selector -->
+        <section class="difficulty-panel" aria-label="游戏难度">
+          <div class="section-mini-title">
+            <svg class="paw-icon sm" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="7" cy="8.5" r="2.3"/><circle cx="12" cy="6.5" r="2.4"/><circle cx="17" cy="8.5" r="2.3"/>
+              <path d="M12 11c-3.4 0-5.8 2.4-5.8 5.1 0 1.8 1.5 2.9 3.3 2.9 1.1 0 1.8-.4 2.5-.4s1.4.4 2.5.4c1.8 0 3.3-1.1 3.3-2.9 0-2.7-2.4-5.1-5.8-5.1z"/>
+            </svg>
+            <span>游戏难度</span>
+            <svg class="paw-icon sm" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="7" cy="8.5" r="2.3"/><circle cx="12" cy="6.5" r="2.4"/><circle cx="17" cy="8.5" r="2.3"/>
+              <path d="M12 11c-3.4 0-5.8 2.4-5.8 5.1 0 1.8 1.5 2.9 3.3 2.9 1.1 0 1.8-.4 2.5-.4s1.4.4 2.5.4c1.8 0 3.3-1.1 3.3-2.9 0-2.7-2.4-5.1-5.8-5.1z"/>
+            </svg>
+          </div>
+          <div class="difficulty-list" role="radiogroup" aria-label="选择游戏难度">
+            <button type="button" class="diff-btn" data-difficulty="easy" role="radio" aria-checked="false">
+              <svg class="paw-icon diff-paw" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="7" cy="8.5" r="2.3"/><circle cx="12" cy="6.5" r="2.4"/><circle cx="17" cy="8.5" r="2.3"/>
+                <path d="M12 11c-3.4 0-5.8 2.4-5.8 5.1 0 1.8 1.5 2.9 3.3 2.9 1.1 0 1.8-.4 2.5-.4s1.4.4 2.5.4c1.8 0 3.3-1.1 3.3-2.9 0-2.7-2.4-5.1-5.8-5.1z"/>
+              </svg>
+              <span>简单</span>
+            </button>
+            <button type="button" class="diff-btn active" data-difficulty="medium" role="radio" aria-checked="true">
+              <svg class="paw-icon diff-paw" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="7" cy="8.5" r="2.3"/><circle cx="12" cy="6.5" r="2.4"/><circle cx="17" cy="8.5" r="2.3"/>
+                <path d="M12 11c-3.4 0-5.8 2.4-5.8 5.1 0 1.8 1.5 2.9 3.3 2.9 1.1 0 1.8-.4 2.5-.4s1.4.4 2.5.4c1.8 0 3.3-1.1 3.3-2.9 0-2.7-2.4-5.1-5.8-5.1z"/>
+              </svg>
+              <span>中等</span>
+            </button>
+            <button type="button" class="diff-btn" data-difficulty="hard" role="radio" aria-checked="false">
+              <svg class="paw-icon diff-paw" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="7" cy="8.5" r="2.3"/><circle cx="12" cy="6.5" r="2.4"/><circle cx="17" cy="8.5" r="2.3"/>
+                <path d="M12 11c-3.4 0-5.8 2.4-5.8 5.1 0 1.8 1.5 2.9 3.3 2.9 1.1 0 1.8-.4 2.5-.4s1.4.4 2.5.4c1.8 0 3.3-1.1 3.3-2.9 0-2.7-2.4-5.1-5.8-5.1z"/>
+              </svg>
+              <span>困难</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Sitting Border Collie (Desktop bottom-left) -->
+        <div class="sit-dog-scene">
+          <button type="button" class="dog-pet-btn sit-dog-btn lucky-animated" id="sitDogBtn" aria-label="摸摸坐着的 Lucky">
+            <span class="spark-marks" aria-hidden="true">✨</span>
+            <span class="sprite sit-dog-img lucky-sprite" aria-hidden="true">
+              <span class="lucky-hand-track"><img class="lucky-hand" src="./assets/lucky/lucky-hand.png" alt="" draggable="false" /></span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- CENTER COLUMN: Status Bar + Sudoku Grid + Number Pad -->
+      <div class="col-center">
+        <!-- Timer & Mistakes Status Bar -->
+        <div class="status-bar">
+          <button type="button" class="status-item status-timer-btn" id="timerPauseBtn" title="点击暂停或继续">
+            <svg class="status-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" fill="#fffdf6"/>
+              <path d="M12 7v5.2l3.4 2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="timer-text" id="timerDisplay">00:00:00</span>
+          </button>
+          <span class="status-divider" aria-hidden="true"></span>
+          <div class="status-item status-mistakes" id="mistakesWrap">
+            <svg class="status-svg mistake-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="4" fill="#e54d4d" stroke="#2b221c" stroke-width="1.8"/>
+              <path d="M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+            <span>错误: <strong id="mistakesDisplay">0/3</strong></span>
+          </div>
+        </div>
+
+        <!-- 9x9 Sudoku Board -->
+        <div class="board-frame">
+          <div class="sudoku-board" id="sudokuBoard" role="grid" aria-label="9x9 数独棋盘">
+            <!-- 81 cells generated by js/app.js -->
+          </div>
+
+          <!-- Pause Curtain Overlay -->
+          <div class="board-overlay hidden" id="pauseOverlay" aria-hidden="true">
+            <img src="./assets/collie-peek.png" alt="休息中的 Lucky" class="sprite overlay-dog" />
+            <p class="overlay-title">休息一下，Lucky 等你回来～</p>
+            <button type="button" class="btn btn-primary overlay-resume-btn" id="overlayResumeBtn">
+              ▶ 继续游戏
+            </button>
+          </div>
+        </div>
+
+        <!-- 1-9 Number Pad -->
+        <div class="numpad" id="numpad" role="group" aria-label="数字键盘">
+          <!-- 1..9 buttons generated by js/app.js -->
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: My Records + Game Tools + Sleeping Collie -->
+      <div class="col-right">
+        <!-- My Records Card (Clickable to open Full Records Modal) -->
+        <section class="panel-card records-card" id="recordsCard" role="button" tabindex="0" aria-label="我的记录，点击查看详情">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <svg class="panel-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="18" rx="3" fill="#f7ead2" stroke="#2b221c" stroke-width="2"/>
+                <rect x="8.5" y="2" width="7" height="4" rx="1.5" fill="#d9a566" stroke="#2b221c" stroke-width="1.8"/>
+                <line x1="8" y1="10.5" x2="16" y2="10.5" stroke="#2b221c" stroke-width="1.8" stroke-linecap="round"/>
+                <line x1="8" y1="14.5" x2="16" y2="14.5" stroke="#2b221c" stroke-width="1.8" stroke-linecap="round"/>
+                <line x1="8" y1="18.2" x2="13" y2="18.2" stroke="#2b221c" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <h2>我的记录</h2>
+            </div>
+            <svg class="paw-icon panel-paw desktop-only" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="7" cy="8.5" r="2.3"/><circle cx="12" cy="6.5" r="2.4"/><circle cx="17" cy="8.5" r="2.3"/>
+              <path d="M12 11c-3.4 0-5.8 2.4-5.8 5.1 0 1.8 1.5 2.9 3.3 2.9 1.1 0 1.8-.4 2.5-.4s1.4.4 2.5.4c1.8 0 3.3-1.1 3.3-2.9 0-2.7-2.4-5.1-5.8-5.1z"/>
+            </svg>
+            <span class="records-chevron mobile-only" aria-hidden="true">›</span>
+          </div>
+
+          <div class="records-body">
+            <ul class="records-list">
+              <li class="record-row">
+                <span class="record-label">
+                  <span class="record-emoji" aria-hidden="true">🏆</span>
+                  <span>最佳时间:</span>
+                </span>
+                <strong class="record-val mono" id="statBestTime">--:--:--</strong>
+              </li>
+              <li class="record-row">
+                <span class="record-label">
+                  <span class="record-emoji" aria-hidden="true">📊</span>
+                  <span>已完成游戏:</span>
+                </span>
+                <strong class="record-val" id="statCompleted">0 局</strong>
+              </li>
+              <li class="record-row desktop-stat-row">
+                <span class="record-label">
+                  <span class="record-emoji" aria-hidden="true">🎯</span>
+                  <span>当前连胜:</span>
+                </span>
+                <strong class="record-val" id="statStreak">0 局</strong>
+              </li>
+              <li class="record-row desktop-stat-row">
+                <span class="record-label">
+                  <span class="record-emoji" aria-hidden="true">📅</span>
+                  <span>游玩天数:</span>
+                </span>
+                <strong class="record-val" id="statDays">1 天</strong>
+              </li>
+            </ul>
+
+            <!-- Compact Sleeping Dog inside mobile records card -->
+            <div class="mobile-sleep-dog" aria-hidden="true">
+              <span class="zzz-float"><span>z</span><span>z</span><span>Z</span></span>
+              <img src="./assets/collie-sleep.png" alt="" class="sprite" />
+            </div>
+          </div>
+          <div class="records-more-hint desktop-only">点击查看完整战绩与跨设备同步 ›</div>
+        </section>
+
+        <!-- Game Tools Card -->
+        <section class="panel-card tools-card" aria-label="游戏工具">
+          <div class="panel-header desktop-only">
+            <div class="panel-title-group">
+              <svg class="panel-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M14.7 6.3a4.5 4.5 0 0 0-5.8 5.8l-4.6 4.6a2.1 2.1 0 1 0 3 3l4.6-4.6a4.5 4.5 0 0 0 5.8-5.8l-2.3 2.3-2.9-2.9 2.2-2.4z" fill="#d9e2ec" stroke="#2b221c" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+              <h2>游戏工具</h2>
+            </div>
+            <svg class="paw-icon panel-paw" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="7" cy="8.5" r="2.3"/><circle cx="12" cy="6.5" r="2.4"/><circle cx="17" cy="8.5" r="2.3"/>
+              <path d="M12 11c-3.4 0-5.8 2.4-5.8 5.1 0 1.8 1.5 2.9 3.3 2.9 1.1 0 1.8-.4 2.5-.4s1.4.4 2.5.4c1.8 0 3.3-1.1 3.3-2.9 0-2.7-2.4-5.1-5.8-5.1z"/>
+            </svg>
+          </div>
+
+          <div class="tools-grid">
+            <button type="button" class="tool-btn" id="hintBtn" title="提示 (快捷键 H)">
+              <span class="tool-badge" id="hintBadge">3</span>
+              <svg class="tool-svg" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M14 4.5c-4.1 0-7.2 3-7.2 6.8 0 2.4 1.3 4.3 2.8 5.6.7.6 1.1 1.4 1.2 2.3h6.4c.1-.9.5-1.7 1.2-2.3 1.5-1.3 2.8-3.2 2.8-5.6 0-3.8-3.1-6.8-7.2-6.8z" fill="#ffe169" stroke="#2b221c" stroke-width="2" stroke-linejoin="round"/>
+                <rect x="10.5" y="19.2" width="7" height="3.2" rx="1.2" fill="#e5dfd0" stroke="#2b221c" stroke-width="1.8"/>
+                <path d="M11.8 22.8h4.4" stroke="#2b221c" stroke-width="2" stroke-linecap="round"/>
+                <path d="M14 10v3.5" stroke="#c27c0e" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span>提示</span>
+            </button>
+
+            <button type="button" class="tool-btn" id="noteBtn" aria-pressed="false" title="笔记模式 (快捷键 N)">
+              <span class="note-pill" id="noteStatePill">关</span>
+              <svg class="tool-svg" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M18.6 5.2l4.2 4.2-10.8 10.8-5.2 1 1-5.2L18.6 5.2z" fill="#9bc7f7" stroke="#2b221c" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M16.2 7.6l4.2 4.2" stroke="#2b221c" stroke-width="1.8"/>
+                <path d="M6.8 21.2l2.6-.5-2.1-2.1-.5 2.6z" fill="#2b221c"/>
+              </svg>
+              <span>笔记</span>
+            </button>
+
+            <button type="button" class="tool-btn" id="eraseBtn" title="擦除 (快捷键 Backspace)">
+              <svg class="tool-svg" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M15.8 6.4l6.2 6.2-7.8 7.8H8.6L5.4 17.2a1.8 1.8 0 0 1 0-2.5l7.9-8.3a1.8 1.8 0 0 1 2.5 0z" fill="#fff5f5" stroke="#2b221c" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M11.6 10.6l6.2 6.2-3.6 3.6H8.6l-3.2-3.2a1.8 1.8 0 0 1 0-2.5l6.2-4.1z" fill="#f9a8b8" stroke="#2b221c" stroke-width="2" stroke-linejoin="round"/>
+                <line x1="14.2" y1="20.4" x2="22" y2="20.4" stroke="#2b221c" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span>擦除</span>
+            </button>
+
+            <button type="button" class="tool-btn" id="undoBtn" title="撤销 (快捷键 Z)">
+              <svg class="tool-svg" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M11 8.5L5.8 13l5.2 4.5" stroke="#2b221c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M6.8 13h9.4c3.4 0 6 2.3 6 5.4 0 2.5-1.7 4.4-4.5 4.4h-2.5" stroke="#2b221c" stroke-width="2.4" stroke-linecap="round"/>
+              </svg>
+              <span>撤销</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Sleeping Border Collie (Desktop bottom-right) -->
+        <div class="sleep-dog-scene">
+          <button type="button" class="dog-pet-btn sleep-dog-btn" id="sleepDogBtn" aria-label="轻抚睡觉的 Lucky">
+            <span class="zzz-float"><span>z</span><span>z</span><span>Z</span></span>
+            <img src="./assets/collie-sleep.png" alt="睡觉的边牧 Lucky" class="sprite sleep-dog-img" />
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Cozy Pixel Grass Trim -->
+    <div class="footer-grass" aria-hidden="true"></div>
+  </div>
+
+  <!-- Toast feedback (especially handy on mobile) -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Confetti Layer -->
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+  <!-- ==================== MODAL: RECORDS & SYNC ==================== -->
+  <div class="modal-backdrop hidden" id="recordsModal" role="dialog" aria-modal="true" aria-labelledby="recordsModalTitle">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h3 id="recordsModalTitle">📋 我的数独记录</h3>
+        <button type="button" class="modal-close" data-close-modal="recordsModal" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="stats-summary-grid">
+          <div class="stat-tile">
+            <span class="stat-tile-num" id="mTotalCompleted">0</span>
+            <span class="stat-tile-lbl">已完成局数</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-num" id="mCurrentStreak">0</span>
+            <span class="stat-tile-lbl">当前连胜</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-num" id="mBestStreak">0</span>
+            <span class="stat-tile-lbl">最高连胜</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-tile-num" id="mPlayDays">1</span>
+            <span class="stat-tile-lbl">游玩天数</span>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <h4 class="modal-sub">🏆 各难度最佳记录</h4>
+          <div class="diff-records-grid">
+            <div class="diff-rec-item">
+              <span class="diff-tag easy">简单</span>
+              <strong class="mono" id="mBestEasy">--:--:--</strong>
+              <small id="mCountEasy">0 局</small>
+            </div>
+            <div class="diff-rec-item">
+              <span class="diff-tag medium">中等</span>
+              <strong class="mono" id="mBestMedium">--:--:--</strong>
+              <small id="mCountMedium">0 局</small>
+            </div>
+            <div class="diff-rec-item">
+              <span class="diff-tag hard">困难</span>
+              <strong class="mono" id="mBestHard">--:--:--</strong>
+              <small id="mCountHard">0 局</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <h4 class="modal-sub">📅 最近 14 天打卡</h4>
+          <div class="checkin-strip" id="checkinStrip"></div>
+        </div>
+
+        <div class="modal-section">
+          <h4 class="modal-sub">🕒 最近战绩</h4>
+          <div class="history-list" id="historyList"></div>
+        </div>
+
+        <div class="modal-section sync-box">
+          <h4 class="modal-sub">🔄 手机 / 电脑记录同步（LocalStorage 备份）</h4>
+          <p class="sync-tip">记录会自动保存在当前浏览器。换设备玩时，可复制同步码粘贴到另一台设备合并记录，不会丢失进度！</p>
+          <div class="sync-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="copySyncBtn">复制我的同步码</button>
+          </div>
+          <div class="sync-import-row">
+            <input type="text" id="syncInput" class="sync-input" placeholder="粘贴 LUCKY1:... 同步码合并导入" autocomplete="off" />
+            <button type="button" class="btn btn-secondary btn-sm" id="importSyncBtn">合并导入</button>
+          </div>
+        </div>
       </div>
     </div>
+  </div>
 
-    <section class="info-list" aria-label="设备与连接信息">
-      <div class="info-row">
-        <span class="label">访问地址</span>
-        <span class="value" id="url">-</span>
+  <!-- ==================== MODAL: MENU & SETTINGS ==================== -->
+  <div class="modal-backdrop hidden" id="menuModal" role="dialog" aria-modal="true" aria-labelledby="menuModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="menuModalTitle">🐾 游戏设置与说明</h3>
+        <button type="button" class="modal-close" data-close-modal="menuModal" aria-label="关闭">✕</button>
       </div>
-      <div class="info-row">
-        <span class="label">屏幕尺寸</span>
-        <span class="value" id="screen">-</span>
+      <div class="modal-body">
+        <div class="settings-list">
+          <label class="setting-row">
+            <span>
+              <strong>🔊 柔和音效</strong>
+              <small>点击、填数、通关与摸 Lucky 的提示音</small>
+            </span>
+            <input type="checkbox" class="toggle-input" id="optSound" />
+          </label>
+          <label class="setting-row">
+            <span>
+              <strong>✏️ 自动清理笔记</strong>
+              <small>填入正确数字后自动消除同行/列/宫冲突笔记</small>
+            </span>
+            <input type="checkbox" class="toggle-input" id="optAutoNotes" />
+          </label>
+          <label class="setting-row">
+            <span>
+              <strong>✨ 同数字高亮</strong>
+              <small>选中格子时高亮棋盘中所有相同数字</small>
+            </span>
+            <input type="checkbox" class="toggle-input" id="optHighlightSame" />
+          </label>
+          <label class="setting-row">
+            <span>
+              <strong>❤️ 3 次失误限制</strong>
+              <small>关闭后可无限次尝试，轻松无压力</small>
+            </span>
+            <input type="checkbox" class="toggle-input" id="optMistakeLimit" />
+          </label>
+        </div>
+
+        <div class="modal-section">
+          <h4 class="modal-sub">⌨️ 电脑快捷键</h4>
+          <p class="shortcuts-text">
+            方向键 / WASD 移动格子 · <code>1-9</code> 填数字 · <code>N</code> 笔记开关 · <code>Z</code> 撤销 · <code>H</code> 提示 · <code>Backspace</code> 擦除 · <code>Space</code> 暂停
+          </p>
+        </div>
+
+        <div class="menu-footer-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="menuOpenRecordsBtn">📋 查看我的完整记录与同步</button>
+          <button type="button" class="btn btn-danger-outline btn-sm" id="resetStatsBtn">清空本地统计记录</button>
+        </div>
       </div>
-      <div class="info-row">
-        <span class="label">打开时间</span>
-        <span class="value" id="time">-</span>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: VICTORY ==================== -->
+  <div class="modal-backdrop hidden" id="winModal" role="dialog" aria-modal="true" aria-labelledby="winModalTitle">
+    <div class="modal-card modal-celebrate">
+      <div class="modal-body center-body">
+        <img src="./assets/collie-sit.png" alt="欢呼的 Lucky" class="sprite modal-dog-lg" />
+        <div class="win-badge hidden" id="winNewBestBadge">🎉 刷新最佳纪录！</div>
+        <h3 id="winModalTitle" class="win-title">太棒啦！成功通关！</h3>
+        <p class="win-subtitle" id="winSubtitle">Lucky 疯狂摇尾巴为你点赞～</p>
+
+        <div class="win-stats-row">
+          <div class="win-stat">
+            <span>难度</span>
+            <strong id="winDiff">中等</strong>
+          </div>
+          <div class="win-stat">
+            <span>用时</span>
+            <strong class="mono" id="winTime">00:00:00</strong>
+          </div>
+          <div class="win-stat">
+            <span>连胜</span>
+            <strong id="winStreak">1 局</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions-row">
+          <button type="button" class="btn btn-secondary" id="winViewRecordsBtn">查看记录</button>
+          <button type="button" class="btn btn-primary" id="winPlayAgainBtn">再来一局 ▶</button>
+        </div>
       </div>
-      <div class="info-row">
-        <span class="label">交互状态</span>
-        <span class="value" id="clicks">未点击</span>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: MISTAKES LIMIT ==================== -->
+  <div class="modal-backdrop hidden" id="loseModal" role="dialog" aria-modal="true" aria-labelledby="loseModalTitle">
+    <div class="modal-card">
+      <div class="modal-body center-body">
+        <img src="./assets/collie-peek.png" alt="安慰你的 Lucky" class="sprite modal-dog-md" />
+        <h3 id="loseModalTitle" class="win-title">哎呀，失误满 3 次啦</h3>
+        <p class="win-subtitle">别灰心～ Lucky 偷偷再送你一次机会，或者重新来过！</p>
+        <div class="modal-actions-col">
+          <button type="button" class="btn btn-primary" id="secondChanceBtn">💖 接受 Lucky 续命（继续本局）</button>
+          <button type="button" class="btn btn-secondary" id="restartSameBtn">🔄 重玩这一题</button>
+          <button type="button" class="btn btn-secondary" id="loseNewGameBtn">✨ 开启新游戏</button>
+        </div>
       </div>
-    </section>
+    </div>
+  </div>
 
-    <button class="btn" id="petBtn" type="button">摸摸 Lucky（测试 JS 交互）</button>
+  <!-- ==================== MODAL: CONFIRM NEW GAME ==================== -->
+  <div class="modal-backdrop hidden" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-card modal-compact">
+      <div class="modal-body center-body">
+        <h3 id="confirmModalTitle" class="confirm-title">开始新的一局？</h3>
+        <p class="confirm-desc" id="confirmDesc">当前棋盘还有未完成的进度，开始新游戏会替换当前对局哦。</p>
+        <div class="modal-actions-row">
+          <button type="button" class="btn btn-secondary" id="confirmCancelBtn">再想想</button>
+          <button type="button" class="btn btn-primary" id="confirmOkBtn">开始新局</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-    <p class="tip">
-      本页面无任何外部资源依赖，看到这里说明你的手机可以正常访问 GitHub Pages。
-    </p>
-  </main>
-
-  <script>
-    const urlEl = document.getElementById('url');
-    const screenEl = document.getElementById('screen');
-    const timeEl = document.getElementById('time');
-    const clicksEl = document.getElementById('clicks');
-    const petBtn = document.getElementById('petBtn');
-
-    urlEl.textContent = window.location.href;
-    screenEl.textContent = `${window.innerWidth}×${window.innerHeight} @${window.devicePixelRatio || 1}x`;
-    timeEl.textContent = new Date().toLocaleString('zh-CN', { hour12: false });
-
-    let count = 0;
-    petBtn.addEventListener('click', () => {
-      count += 1;
-      clicksEl.textContent = `正常（已摸 ${count} 次）`;
-      petBtn.textContent = `Lucky 很开心！已摸 ${count} 次`;
-    });
-  </script>
+  <script defer src="./js/sudoku.js"></script>
+  <script defer src="./js/storage.js"></script>
+  <script defer src="./js/sound.js"></script>
+  <script defer src="./js/lucky-pet.js"></script>
+  <script defer src="./js/app.js"></script>
 </body>
 </html>
