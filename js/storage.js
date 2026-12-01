@@ -122,7 +122,7 @@
     return stats;
   }
 
-  function recordWin(stats, { gameId, difficulty, timeSec, mistakes, hintsUsed }) {
+  function recordWin(stats, { gameId, difficulty, timeSec, mistakes, hintsUsed, luckyAssist = false }) {
     const next = normalizeStats(stats);
     const diff = ['easy', 'medium', 'hard'].includes(difficulty) ? difficulty : 'medium';
     const cleanTime = Math.max(1, Math.floor(timeSec || 1));
@@ -143,11 +143,11 @@
     }
 
     let isDiffBest = false;
-    if (prevDiffBest === null || cleanTime < prevDiffBest) {
+    if (!luckyAssist && (prevDiffBest === null || cleanTime < prevDiffBest)) {
       next.bestTimes[diff] = cleanTime;
       isDiffBest = true;
     }
-    const isNewBest = prevOverallBest === null || cleanTime < prevOverallBest;
+    const isNewBest = !luckyAssist && (prevOverallBest === null || cleanTime < prevOverallBest);
 
     const today = getTodayStr();
     if (!next.playedDates.includes(today)) {
@@ -163,6 +163,7 @@
       timeSec: cleanTime,
       mistakes: Math.max(0, Number(mistakes) || 0),
       hintsUsed: Math.max(0, Number(hintsUsed) || 0),
+      luckyAssist,
       isDiffBest,
     });
     next.history = next.history.slice(0, MAX_HISTORY);

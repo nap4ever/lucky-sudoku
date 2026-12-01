@@ -12,7 +12,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./assets/icon-192.png" />
   <link rel="apple-touch-icon" href="./assets/icon-192.png" />
-  <link rel="stylesheet" href="./styles.css?v=lucky7" />
+  <link rel="stylesheet" href="./styles.css?v=lucky10" />
 </head>
 <body>
   <div class="app-shell">
@@ -404,10 +404,10 @@
         </div>
 
         <div class="modal-section sync-box">
-          <h4 class="modal-sub">🔄 手机 / 电脑记录同步（LocalStorage 备份）</h4>
-          <p class="sync-tip">记录会自动保存在当前浏览器。换设备玩时，可复制同步码粘贴到另一台设备合并记录，不会丢失进度！</p>
+          <h4 class="modal-sub">🔄 跨设备合并战绩</h4>
+          <p class="sync-tip">同步码可合并两台设备的战绩和摸 Lucky 次数。当前棋盘和笔记仅保存在本浏览器，回到这里可继续本局。</p>
           <div class="sync-actions">
-            <button type="button" class="btn btn-primary btn-sm" id="copySyncBtn">复制我的同步码</button>
+            <button type="button" class="btn btn-primary btn-sm" id="copySyncBtn">复制战绩同步码</button>
           </div>
           <div class="sync-import-row">
             <input type="text" id="syncInput" class="sync-input" placeholder="粘贴 LUCKY1:... 同步码合并导入" autocomplete="off" />
@@ -458,7 +458,8 @@
         </div>
 
         <div class="modal-section">
-          <h4 class="modal-sub">⌨️ 电脑快捷键</h4>
+          <h4 class="modal-sub">数字锁定与快捷键</h4>
+          <p class="shortcuts-text">长按数字键锁定，再连续点格子填入。点已锁定的数字即可解锁。</p>
           <p class="shortcuts-text">
             方向键 / WASD 移动格子 · <code>1-9</code> 填数字 · <code>N</code> 笔记开关 · <code>Z</code> 撤销 · <code>H</code> 提示 · <code>Backspace</code> 擦除 · <code>Space</code> 暂停
           </p>
@@ -543,9 +544,9 @@
   </div>
 
   <script defer src="./js/sudoku.js"></script>
-  <script defer src="./js/storage.js?v=lucky6"></script>
+  <script defer src="./js/storage.js?v=lucky10"></script>
   <script defer src="./js/sound.js"></script>
   <script defer src="./js/lucky-pet.js?v=lucky6"></script>
-  <script defer src="./js/app.js?v=lucky9"></script>
+  <script defer src="./js/app.js?v=lucky10"></script>
 </body>
 </html>

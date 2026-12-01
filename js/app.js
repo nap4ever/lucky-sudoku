@@ -19,6 +19,7 @@
   let settings = Store.loadSettings();
   let selectedIdx = -1;
   let notesMode = false;
+  let lockedDigit = 0;
   let timerHandle = null;
   let pendingConfirmAction = null;
   let toastTimer = null;
@@ -149,12 +150,63 @@
       btn.dataset.digit = String(d);
       btn.setAttribute('aria-label', `数字 ${d}`);
       btn.innerHTML = `<span class="num-digit">${d}</span><span class="num-rem"></span>`;
-      btn.addEventListener('click', () => handleDigitInput(d));
+      btn.title = '长按锁定数字';
+      bindDigitButton(btn, d);
       numBtnNodes.push(btn);
       frag.appendChild(btn);
     }
     el.numpad.innerHTML = '';
     el.numpad.appendChild(frag);
+  }
+
+  function bindDigitButton(btn, digit) {
+    let pressTimer;
+    let skipClick = false;
+    let startX, startY;
+    function cancelPress() {
+      clearTimeout(pressTimer);
+      pressTimer = null;
+    }
+    btn.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      cancelPress();
+      skipClick = false;
+      startX = event.clientX;
+      startY = event.clientY;
+      if (game?.status !== 'playing') return;
+      pressTimer = setTimeout(() => {
+        pressTimer = null;
+        skipClick = true;
+        if (game?.status !== 'playing' || document.hidden || isAnyModalOpen()) return;
+        lockedDigit = lockedDigit === digit ? 0 : digit;
+        renderNumpad();
+        renderBoard();
+      }, 450);
+    });
+    btn.addEventListener('pointermove', event => {
+      if (pressTimer && Math.hypot(event.clientX - startX, event.clientY - startY) > 10) {
+        skipClick = true;
+        cancelPress();
+      }
+    });
+    for (const type of ['pointerup', 'pointercancel', 'pointerleave', 'blur']) {
+      btn.addEventListener(type, cancelPress);
+    }
+    btn.addEventListener('contextmenu', event => event.preventDefault());
+    btn.addEventListener('keydown', () => { skipClick = false; });
+    btn.addEventListener('click', () => {
+      if (skipClick) {
+        skipClick = false;
+        return;
+      }
+      if (lockedDigit) {
+        lockedDigit = lockedDigit === digit ? 0 : digit;
+        renderNumpad();
+        renderBoard();
+        return;
+      }
+      handleDigitInput(digit);
+    });
   }
 
   // ==================== LUCKY FEEDBACK & TOAST ====================
@@ -227,6 +279,7 @@
     // Select a nice center-ish empty cell initially (like reference image!)
     selectedIdx = findInitialFocusCell(game.board);
     notesMode = false;
+    lockedDigit = 0;
     stats = Store.markTodayPlayed(stats);
     Store.saveGame(game);
     if (autoStart) {
@@ -289,6 +342,7 @@
     game.status = 'playing';
     selectedIdx = findInitialFocusCell(game.board);
     notesMode = false;
+    lockedDigit = 0;
     Store.saveGame(game);
     startTimer();
     renderAll();
@@ -316,6 +370,9 @@
 
     if (shouldPause) {
       game.status = 'paused';
+      lockedDigit = 0;
+      renderNumpad();
+      renderBoard();
       stopTimer();
       Store.saveGame(game);
     } else {
@@ -351,6 +408,10 @@
   function handleSelectCell(idx) {
     if (!game || game.status !== 'playing') return;
     selectedIdx = idx;
+    if (lockedDigit && !game.puzzle[idx] && game.board[idx] !== game.solution[idx]) {
+      handleDigitInput(lockedDigit);
+      return;
+    }
     Sound.click();
     renderBoard();
     renderNumpad();
@@ -587,7 +648,8 @@
     }
   }
 
-  function handleWin() {
+  function handleWin(luckyAssist = false) {
+    lockedDigit = 0;
     game.status = 'won';
     stopTimer();
     Store.saveGame(game);
@@ -598,6 +660,7 @@
       timeSec: game.elapsedSec,
       mistakes: game.mistakes,
       hintsUsed: game.hintsUsed || 0,
+      luckyAssist,
     });
     stats = outcome.stats;
 
@@ -616,10 +679,13 @@
         ? '零失误完美通关！Lucky 探出头来，冲你笑了！'
         : `完成啦！共失误 ${game.mistakes} 次，Lucky 为你高兴！`;
 
+    if (luckyAssist) el.winSubtitle.textContent = '🐾 Lucky 助攻！这一局由你们一起完成。';
+
     setTimeout(() => openModal('winModal'), 360);
   }
 
   function handleLose() {
+    lockedDigit = 0;
     game.status = 'lost';
     stopTimer();
     Store.saveGame(game);
@@ -677,7 +743,7 @@
   function renderBoard() {
     if (!game) return;
 
-    const selVal = selectedIdx >= 0 ? game.board[selectedIdx] : 0;
+    const selVal = lockedDigit || (selectedIdx >= 0 ? game.board[selectedIdx] : 0);
     const selRow = selectedIdx >= 0 ? Engine.ROW[selectedIdx] : -1;
     const selCol = selectedIdx >= 0 ? Engine.COL[selectedIdx] : -1;
     const selBox = selectedIdx >= 0 ? Engine.BOX[selectedIdx] : -1;
@@ -735,13 +801,14 @@
   function renderNumpad() {
     if (!game) return;
     const counts = Engine.getDigitCounts(game.board, game.solution);
-    const activeDigit = selectedIdx >= 0 ? game.board[selectedIdx] : 0;
+    const activeDigit = lockedDigit || (selectedIdx >= 0 ? game.board[selectedIdx] : 0);
 
     for (let d = 1; d <= 9; d++) {
       const btn = numBtnNodes[d - 1];
       const rem = 9 - counts[d];
       const isDone = rem <= 0;
       btn.classList.toggle('completed', isDone);
+      btn.setAttribute('aria-pressed', String(lockedDigit === d));
       btn.classList.toggle('active-digit', !isDone && activeDigit === d);
       const remSpan = btn.querySelector('.num-rem');
       if (remSpan) {
@@ -864,6 +931,7 @@
         row.innerHTML = `
           <div class="history-left">
             <span class="diff-tag ${dKey}">${diffLabels[dKey] || '中等'}</span>
+            ${item.luckyAssist ? '<span class="history-date">🐾 Lucky 助攻</span>' : ''}
             <span class="history-date">${item.date || ''}</span>
           </div>
           <div class="history-right">
@@ -956,7 +1024,7 @@
       game.board = game.solution.slice();
       game.notes = game.board.map(() => []);
       game.undoStack = [];
-      handleWin();
+      handleWin(true);
     }, true);
   }
 
