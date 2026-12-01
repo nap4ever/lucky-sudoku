@@ -12,7 +12,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./assets/icon-192.png" />
   <link rel="apple-touch-icon" href="./assets/icon-192.png" />
-  <link rel="stylesheet" href="./styles.css?v=lucky11" />
+  <link rel="stylesheet" href="./styles.css?v=lucky12" />
 </head>
 <body>
   <div class="app-shell">
@@ -131,6 +131,11 @@
               <path d="M12 11c-3.4 0-5.8 2.4-5.8 5.1 0 1.8 1.5 2.9 3.3 2.9 1.1 0 1.8-.4 2.5-.4s1.4.4 2.5.4c1.8 0 3.3-1.1 3.3-2.9 0-2.7-2.4-5.1-5.8-5.1z"/>
             </svg>
           </div>
+          <select class="compact-difficulty" id="compactDifficulty" aria-label="选择游戏难度">
+            <option value="easy">简单</option>
+            <option value="medium" selected>中等</option>
+            <option value="hard">困难</option>
+          </select>
           <div class="difficulty-list" role="radiogroup" aria-label="选择游戏难度">
             <button type="button" class="diff-btn" data-difficulty="easy" role="radio" aria-checked="false">
               <svg class="paw-icon diff-paw" viewBox="0 0 24 24" aria-hidden="true">
@@ -179,10 +184,9 @@
           <span class="status-divider" aria-hidden="true"></span>
           <div class="status-item status-mistakes" id="mistakesWrap">
             <svg class="status-svg mistake-svg" viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="4" fill="#e54d4d" stroke="#2b221c" stroke-width="1.8"/>
-              <path d="M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M12 21 3.9 13.2C-2 7.3 5.7.4 12 6.7 18.3.4 26 7.3 20.1 13.2Z" fill="#ef8290" stroke="#2b221c" stroke-width="1.6" />
             </svg>
-            <span>错误: <strong id="mistakesDisplay">0/5</strong></span>
+            <span><span id="mistakeLabel">剩余机会</span> <strong id="mistakesDisplay">5 次</strong></span>
           </div>
         </div>
 
@@ -483,6 +487,7 @@
         <div class="win-badge hidden" id="winNewBestBadge">🎉 刷新最佳纪录！</div>
         <h3 id="winModalTitle" class="win-title">太棒啦！成功通关！</h3>
         <p class="win-subtitle" id="winSubtitle">Lucky 探出头来，冲你笑了！</p>
+        <p class="win-subtitle" id="winAccuracy"></p>
 
         <div class="win-stats-row">
           <div class="win-stat">
@@ -544,9 +549,9 @@
   </div>
 
   <script defer src="./js/sudoku.js"></script>
-  <script defer src="./js/storage.js?v=lucky10"></script>
+  <script defer src="./js/storage.js?v=lucky12"></script>
   <script defer src="./js/sound.js"></script>
   <script defer src="./js/lucky-pet.js?v=lucky6"></script>
-  <script defer src="./js/app.js?v=lucky10"></script>
+  <script defer src="./js/app.js?v=lucky12"></script>
 </body>
 </html>

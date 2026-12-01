@@ -35,6 +35,7 @@
     timerPauseBtn: document.getElementById('timerPauseBtn'),
     mistakesWrap: document.getElementById('mistakesWrap'),
     mistakesDisplay: document.getElementById('mistakesDisplay'),
+    mistakeLabel: document.getElementById('mistakeLabel'),
     pauseOverlay: document.getElementById('pauseOverlay'),
     overlayResumeBtn: document.getElementById('overlayResumeBtn'),
 
@@ -43,6 +44,7 @@
     continueBtnLabel: document.getElementById('continueBtnLabel'),
     newGameBtn: document.getElementById('newGameBtn'),
     diffButtons: Array.from(document.querySelectorAll('.diff-btn')),
+    compactDifficulty: document.getElementById('compactDifficulty'),
 
     hintBtn: document.getElementById('hintBtn'),
     hintBadge: document.getElementById('hintBadge'),
@@ -98,6 +100,7 @@
     winLucky: document.getElementById('winLucky'),
     winNewBestBadge: document.getElementById('winNewBestBadge'),
     winSubtitle: document.getElementById('winSubtitle'),
+    winAccuracy: document.getElementById('winAccuracy'),
     winDiff: document.getElementById('winDiff'),
     winTime: document.getElementById('winTime'),
     winStreak: document.getElementById('winStreak'),
@@ -267,6 +270,8 @@
       hintedCells: [],
       elapsedSec: 0,
       mistakes: 0,
+      chancesLeft: MAX_MISTAKES,
+      revives: 0,
       maxMistakes: MAX_MISTAKES,
       hintsLeft: MAX_HINTS,
       hintsUsed: 0,
@@ -336,6 +341,9 @@
     game.hintedCells = [];
     game.elapsedSec = 0;
     game.mistakes = 0;
+    game.maxMistakes = MAX_MISTAKES;
+    game.chancesLeft = MAX_MISTAKES;
+    game.revives = 0;
     game.hintsLeft = MAX_HINTS;
     game.hintsUsed = 0;
     game.undoStack = [];
@@ -530,12 +538,13 @@
     } else {
       // Incorrect entry
       game.mistakes += 1;
+      if (settings.mistakeLimitEnabled) game.chancesLeft = Math.max(0, game.chancesLeft - 1);
       Sound.error();
       Store.saveGame(game);
       renderAll();
       animateCell(selectedIdx, 'shake');
 
-      if (settings.mistakeLimitEnabled && game.mistakes >= game.maxMistakes) {
+      if (settings.mistakeLimitEnabled && game.chancesLeft === 0) {
         handleLose();
       }
     }
@@ -659,6 +668,7 @@
       difficulty: game.difficulty,
       timeSec: game.elapsedSec,
       mistakes: game.mistakes,
+      revives: game.revives,
       hintsUsed: game.hintsUsed || 0,
       luckyAssist,
     });
@@ -677,9 +687,10 @@
     el.winSubtitle.textContent =
       game.mistakes === 0
         ? '零失误完美通关！Lucky 探出头来，冲你笑了！'
-        : `完成啦！共失误 ${game.mistakes} 次，Lucky 为你高兴！`;
+        : '完成啦！Lucky 为你高兴！';
 
-    if (luckyAssist) el.winSubtitle.textContent = '🐾 Lucky 助攻！这一局由你们一起完成。';
+    if (luckyAssist) el.winSubtitle.textContent = 'Lucky 帮忙完成了这一局！';
+    el.winAccuracy.textContent = `累计失误 ${game.mistakes} 次 · 续命 ${game.revives} 次`;
 
     setTimeout(() => openModal('winModal'), 360);
   }
@@ -691,6 +702,11 @@
     Store.saveGame(game);
     stats = Store.recordLoss(stats);
     renderAll();
+    showReviveOffer();
+  }
+
+  function showReviveOffer() {
+    document.querySelector('.app-shell').inert = true;
     openModal('loseModal');
     el.secondChanceBtn.focus({ preventScroll: true });
   }
@@ -703,7 +719,8 @@
         game.board[i] = 0;
       }
     }
-    game.mistakes = Math.max(0, game.maxMistakes - 1);
+    game.chancesLeft = 1;
+    game.revives += 1;
     game.status = 'playing';
     Store.saveGame(game);
     const resumedGame = game;
@@ -822,13 +839,11 @@
 
     // Timer & Mistakes
     el.timerDisplay.textContent = Store.formatTime(game.elapsedSec);
-    if (settings.mistakeLimitEnabled) {
-      el.mistakesDisplay.textContent = `${game.mistakes}/${game.maxMistakes}`;
-      el.mistakesWrap.classList.toggle('warn', game.mistakes >= game.maxMistakes - 1);
-    } else {
-      el.mistakesDisplay.textContent = `${game.mistakes}`;
-      el.mistakesWrap.classList.remove('warn');
-    }
+    el.mistakeLabel.textContent = settings.mistakeLimitEnabled ? '剩余机会' : '累计失误';
+    el.mistakesDisplay.textContent = `${settings.mistakeLimitEnabled ? game.chancesLeft : game.mistakes} 次`;
+    el.mistakesWrap.classList.toggle('warn', settings.mistakeLimitEnabled && game.chancesLeft <= 1);
+    document.body.classList.toggle('in-game', game.status === 'playing' || game.status === 'paused');
+    el.compactDifficulty.value = game.difficulty;
 
     // Ready / Pause Blur Overlay & Primary Start/Continue/Pause Button
     const isReady = game.status === 'ready';
@@ -931,12 +946,13 @@
         row.innerHTML = `
           <div class="history-left">
             <span class="diff-tag ${dKey}">${diffLabels[dKey] || '中等'}</span>
-            ${item.luckyAssist ? '<span class="history-date">🐾 Lucky 助攻</span>' : ''}
+            ${item.luckyAssist ? '<span class="history-date">Lucky 帮忙完成</span>' : ''}
             <span class="history-date">${item.date || ''}</span>
           </div>
           <div class="history-right">
             <span class="mono">${Store.formatTime(item.timeSec)}</span>
             <span class="history-date">${item.mistakes ? `${item.mistakes}误` : '零失误'}</span>
+            ${item.revives > 0 ? `<span class="history-date">续命 ${Number(item.revives)} 次</span>` : ''}
           </div>
         `;
         frag.appendChild(row);
@@ -981,6 +997,7 @@
   function closeModal(id) {
     const modal = document.getElementById(id);
     if (!modal) return;
+    if (id === 'loseModal') document.querySelector('.app-shell').inert = false;
     modal.classList.add('hidden');
   }
 
@@ -1051,6 +1068,11 @@
     });
 
     // Difficulty selection
+    el.compactDifficulty.addEventListener('change', () => {
+      const target = el.compactDifficulty.value;
+      el.compactDifficulty.value = game.difficulty;
+      requestNewGame(target);
+    });
     el.diffButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         Sound.click();
@@ -1103,7 +1125,7 @@
     });
     document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
       backdrop.addEventListener('click', (e) => {
-        if (e.target === backdrop && !backdrop.classList.contains('is-receiving')) {
+        if (e.target === backdrop && backdrop !== el.loseModal) {
           backdrop.classList.add('hidden');
         }
       });
@@ -1240,7 +1262,7 @@
       if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
 
       if (e.key === 'Escape') {
-        if (el.loseModal.classList.contains('is-receiving')) return;
+        if (!el.loseModal.classList.contains('hidden')) return;
         document.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.add('hidden'));
         return;
       }
@@ -1320,9 +1342,19 @@
 
     stats = Store.markTodayPlayed(stats);
     const saved = Store.loadGame();
+    if (saved?.status === 'lost') {
+      game = saved;
+      game.maxMistakes = MAX_MISTAKES;
+      game.chancesLeft = 0;
+      selectedIdx = findInitialFocusCell(game.board);
+      renderAll();
+      showReviveOffer();
+      return;
+    }
 
     if (saved && (saved.status === 'ready' || saved.status === 'playing' || saved.status === 'paused')) {
       game = saved;
+      game.chancesLeft = Math.min(MAX_MISTAKES, Math.max(0, game.chancesLeft + MAX_MISTAKES - game.maxMistakes));
       game.maxMistakes = MAX_MISTAKES;
       // Never auto-start timer on page open: wait behind Gaussian blur until user clicks Start / Continue
       const hasAnyMove = game.board.some((v, idx) => game.puzzle[idx] === 0 && (v !== 0 || (game.notes[idx] && game.notes[idx].length > 0)));

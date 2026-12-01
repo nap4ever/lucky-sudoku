@@ -122,7 +122,7 @@
     return stats;
   }
 
-  function recordWin(stats, { gameId, difficulty, timeSec, mistakes, hintsUsed, luckyAssist = false }) {
+  function recordWin(stats, { gameId, difficulty, timeSec, mistakes, revives = 0, hintsUsed, luckyAssist = false }) {
     const next = normalizeStats(stats);
     const diff = ['easy', 'medium', 'hard'].includes(difficulty) ? difficulty : 'medium';
     const cleanTime = Math.max(1, Math.floor(timeSec || 1));
@@ -162,6 +162,7 @@
       difficulty: diff,
       timeSec: cleanTime,
       mistakes: Math.max(0, Number(mistakes) || 0),
+      revives,
       hintsUsed: Math.max(0, Number(hintsUsed) || 0),
       luckyAssist,
       isDiffBest,
@@ -225,6 +226,10 @@
     raw.elapsedSec = Math.max(0, Number(raw.elapsedSec) || 0);
     raw.mistakes = Math.max(0, Number(raw.mistakes) || 0);
     raw.maxMistakes = Math.max(1, Number(raw.maxMistakes) || 5);
+    raw.revives = Math.max(0, Math.floor(Number(raw.revives) || 0));
+    raw.chancesLeft = Number.isInteger(raw.chancesLeft)
+      ? Math.max(0, Math.min(raw.maxMistakes, raw.chancesLeft))
+      : Math.max(0, raw.maxMistakes - raw.mistakes);
     raw.hintsLeft = Math.max(0, typeof raw.hintsLeft === 'number' ? raw.hintsLeft : 3);
     raw.hintsUsed = Math.max(0, Number(raw.hintsUsed) || 0);
     return raw;
