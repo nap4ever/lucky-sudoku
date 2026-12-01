@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e293b" />
+  <title>Lucky Sudoku - GitHub Pages 测试页</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, var(--bg) 65%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--success-bg);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px var(--success);
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .pixel-dog {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      background: #0f172a;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      image-rendering: pixelated;
+    }
+
+    h1 {
+      font-size: 22px;
+      line-height: 1.25;
+      letter-spacing: 0.2px;
+    }
+
+    .subtitle {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .info-list {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: grid;
+      gap: 10px;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .label {
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .value {
+      text-align: right;
+      word-break: break-all;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: #e2e8f0;
+    }
+
+    .btn {
+      width: 100%;
+      appearance: none;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 13px 16px;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+      opacity: 0.92;
+    }
+
+    .tip {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">
+      <span class="dot"></span>
+      <span>GitHub Pages 访问正常</span>
+    </div>
+
+    <div class="hero">
+      <div class="pixel-dog" aria-hidden="true">
+        <!-- Pixel-art Border Collie (Lucky) inline SVG, zero external requests -->
+        <svg width="40" height="40" viewBox="0 0 10 10" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="2" height="2" fill="#0f172a"/>
+          <rect x="7" y="1" width="2" height="2" fill="#0f172a"/>
+          <rect x="2" y="2" width="6" height="6" fill="#111827"/>
+          <rect x="4" y="2" width="2" height="6" fill="#f8fafc"/>
+          <rect x="3" y="5" width="4" height="3" fill="#f8fafc"/>
+          <rect x="3" y="4" width="1" height="1" fill="#38bdf8"/>
+          <rect x="6" y="4" width="1" height="1" fill="#38bdf8"/>
+          <rect x="4" y="6" width="2" height="1" fill="#0f172a"/>
+          <rect x="4" y="7" width="2" height="1" fill="#fb7185"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Lucky Sudoku</h1>
+        <p class="subtitle">手机连通性 &amp; 渲染测试页</p>
+      </div>
+    </div>
+
+    <section class="info-list" aria-label="设备与连接信息">
+      <div class="info-row">
+        <span class="label">访问地址</span>
+        <span class="value" id="url">-</span>
+      </div>
+      <div class="info-row">
+        <span class="label">屏幕尺寸</span>
+        <span class="value" id="screen">-</span>
+      </div>
+      <div class="info-row">
+        <span class="label">打开时间</span>
+        <span class="value" id="time">-</span>
+      </div>
+      <div class="info-row">
+        <span class="label">交互状态</span>
+        <span class="value" id="clicks">未点击</span>
+      </div>
+    </section>
+
+    <button class="btn" id="petBtn" type="button">摸摸 Lucky（测试 JS 交互）</button>
+
+    <p class="tip">
+      本页面无任何外部资源依赖，看到这里说明你的手机可以正常访问 GitHub Pages。
+    </p>
+  </main>
+
+  <script>
+    const urlEl = document.getElementById('url');
+    const screenEl = document.getElementById('screen');
+    const timeEl = document.getElementById('time');
+    const clicksEl = document.getElementById('clicks');
+    const petBtn = document.getElementById('petBtn');
+
+    urlEl.textContent = window.location.href;
+    screenEl.textContent = `${window.innerWidth}×${window.innerHeight} @${window.devicePixelRatio || 1}x`;
+    timeEl.textContent = new Date().toLocaleString('zh-CN', { hour12: false });
+
+    let count = 0;
+    petBtn.addEventListener('click', () => {
+      count += 1;
+      clicksEl.textContent = `正常（已摸 ${count} 次）`;
+      petBtn.textContent = `Lucky 很开心！已摸 ${count} 次`;
+    });
+  </script>
+</body>
+</html>
