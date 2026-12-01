@@ -12,7 +12,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./assets/icon-192.png" />
   <link rel="apple-touch-icon" href="./assets/icon-192.png" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=lucky2" />
 </head>
 <body>
   <div class="app-shell">
@@ -57,9 +57,7 @@
         <div class="hero-dog-wrap">
           <button type="button" class="dog-pet-btn lucky-animated" id="heroDogBtn" aria-label="摸摸 Lucky">
             <span class="heart-bubble" aria-hidden="true">❤</span>
-            <span class="sprite hero-dog-img lucky-sprite" aria-hidden="true">
-              <span class="lucky-hand-track"><img class="lucky-hand" src="./assets/lucky/lucky-hand.png" alt="" draggable="false" /></span>
-            </span>
+            <img class="sprite hero-dog-img lucky-frame" data-lucky-body src="./assets/lucky/lucky-idle.png" width="256" height="220" alt="" draggable="false" />
           </button>
         </div>
 
@@ -162,9 +160,7 @@
         <div class="sit-dog-scene">
           <button type="button" class="dog-pet-btn sit-dog-btn lucky-animated" id="sitDogBtn" aria-label="摸摸坐着的 Lucky">
             <span class="spark-marks" aria-hidden="true">✨</span>
-            <span class="sprite sit-dog-img lucky-sprite" aria-hidden="true">
-              <span class="lucky-hand-track"><img class="lucky-hand" src="./assets/lucky/lucky-hand.png" alt="" draggable="false" /></span>
-            </span>
+            <img class="sprite sit-dog-img lucky-frame" data-lucky-body src="./assets/lucky/lucky-idle.png" width="256" height="220" alt="" draggable="false" />
           </button>
         </div>
       </div>
@@ -543,7 +539,7 @@
   <script defer src="./js/sudoku.js"></script>
   <script defer src="./js/storage.js"></script>
   <script defer src="./js/sound.js"></script>
-  <script defer src="./js/lucky-pet.js"></script>
-  <script defer src="./js/app.js"></script>
+  <script defer src="./js/lucky-pet.js?v=lucky2"></script>
+  <script defer src="./js/app.js?v=lucky2"></script>
 </body>
 </html>
