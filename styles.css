@@ -875,10 +875,6 @@ button {
   transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.14s ease, opacity 0.2s ease;
 }
 
-.num-btn:hover {
-  background: linear-gradient(180deg, #fff8d6 0%, #ffea9c 100%);
-}
-
 .num-btn:active {
   transform: translateY(2px);
   box-shadow: 0 1px 0 var(--ink);
