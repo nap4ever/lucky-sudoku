@@ -1,5 +1,5 @@
 /* ==========================================================================
-   边牧数独 (Border Collie Sudoku) — Cozy Pixel-Cute Theme
+   lucky 数独 (lucky Sudoku) — Cozy Pixel-Cute Theme
    Supports Desktop (>= 860px) & Mobile (< 860px) seamlessly
    Zero external font or asset dependencies
    ========================================================================== */
@@ -910,7 +910,7 @@ button {
 }
 
 /* ==========================================================================
-   RIGHT COLUMN: MY RECORDS, GAME TOOLS & SLEEPING COLLIE
+   RIGHT COLUMN: MY RECORDS, GAME TOOLS & SLEEPING lucky
    ========================================================================== */
 .panel-card {
   background: var(--card-bg);
@@ -2022,7 +2022,7 @@ button {
     padding: 0 4px;
   }
 
-  /* 7. Bottom Compact Records Card with Sleeping Collie */
+  /* 7. Bottom Compact Records Card with Sleeping lucky */
   .records-card {
     order: 7;
     padding: 9px 12px 8px;

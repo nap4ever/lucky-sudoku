@@ -1,7 +1,7 @@
 {
-  "name": "边牧数独 - Border Collie Sudoku",
-  "short_name": "边牧数独",
-  "description": "可爱的像素风边牧数独游戏，支持手机和电脑浏览器，自动记录战绩。",
+  "name": "lucky 数独 - lucky Sudoku",
+  "short_name": "lucky 数独",
+  "description": "可爱的像素风 lucky 数独游戏，支持手机和电脑浏览器，自动记录战绩。",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#fdfbf3",

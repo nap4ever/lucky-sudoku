@@ -1,5 +1,5 @@
 /**
- * Lucky Sudoku (边牧数独) — Interactive App Controller
+ * lucky Sudoku (lucky 数独) — Interactive App Controller
  * Connects SudokuEngine, LuckyStorage, LuckySound, keyboard/touch input,
  * animated Lucky reactions, and responsive desktop + mobile UI.
  */
