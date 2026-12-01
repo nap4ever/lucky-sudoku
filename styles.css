@@ -2172,7 +2172,6 @@ button {
   .in-game .main-grid { gap: 5px; padding-block-start: 5px; }
   .in-game .actions-group .btn { padding-block: 4px; }
   .in-game .status-bar { padding-block: 3px; }
-  .in-game .main-grid { --mobile-col: clamp(240px, calc(100dvh - 336px - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 440px); }
   .in-game .numpad { gap: 5px; }
   .in-game .num-btn { height: 40px; }
   .in-game .tool-btn { flex-direction: row; min-height: 40px; padding-block: 4px; }
