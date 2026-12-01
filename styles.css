@@ -185,7 +185,7 @@ button {
   gap: 12px;
 }
 
-/* Peeking Dog + Speech Bubble */
+/* Header mascot */
 .hero-dog-wrap {
   display: flex;
   align-items: flex-end;
@@ -249,45 +249,6 @@ button {
 @keyframes heartBob {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-4px); }
-}
-
-.speech-bubble {
-  position: relative;
-  align-self: flex-start;
-  margin-top: 4px;
-  background: #ffffff;
-  border: 2.5px solid var(--ink);
-  border-radius: 14px;
-  padding: 6px 12px;
-  font-size: 14px;
-  font-weight: 800;
-  color: var(--ink);
-  white-space: nowrap;
-  box-shadow: 0 3px 0 rgba(43, 34, 28, 0.16);
-  transition: transform 0.2s ease;
-}
-
-.speech-bubble::before {
-  content: "";
-  position: absolute;
-  left: -9px;
-  bottom: 9px;
-  width: 14px;
-  height: 14px;
-  background: #ffffff;
-  border-left: 2.5px solid var(--ink);
-  border-bottom: 2.5px solid var(--ink);
-  transform: rotate(35deg);
-}
-
-.speech-bubble.pop {
-  animation: bubblePop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-@keyframes bubblePop {
-  0% { transform: scale(0.92); }
-  55% { transform: scale(1.06); }
-  100% { transform: scale(1); }
 }
 
 /* Center Title + Bone Plaque */
@@ -622,9 +583,56 @@ button {
 }
 
 .sit-dog-img {
-  width: 136px;
+  width: 172px;
   height: auto;
   filter: drop-shadow(0 3px 0 rgba(43, 34, 28, 0.15));
+}
+
+.lucky-animated:is(:hover, :active) {
+  transform: none;
+}
+
+.lucky-sprite {
+  position: relative;
+  aspect-ratio: 256 / 220;
+  image-rendering: pixelated;
+  background: url('./assets/lucky/lucky-poses.png') 0 0 / 400% 200% no-repeat;
+  animation: lucky-breathe 1.4s step-end infinite;
+}
+
+/* X selects a breathing frame. Y independently selects open or closed eyes. */
+@keyframes lucky-breathe {
+  0%, 100% { background-position-x: 0%; }
+  25% { background-position-x: 33.333333%; }
+  50% { background-position-x: 66.666667%; }
+  75% { background-position-x: 100%; }
+}
+
+.lucky-hand-track {
+  position: absolute;
+  inset: 0;
+  animation: lucky-head-height 1.4s step-end infinite;
+}
+
+/* Head offsets measured on the four 256 × 220 frames. */
+@keyframes lucky-head-height {
+  0%, 100% { transform: none; }
+  25% { transform: translateY(-0.91%); }
+  50% { transform: translateY(-1.82%); }
+  75% { transform: translateY(0.91%); }
+}
+
+.lucky-hand {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 34.375%;
+  height: auto;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lucky-sprite, .lucky-hand-track { animation: none; }
 }
 
 .spark-marks {
@@ -1746,7 +1754,6 @@ button {
   .sky-clouds,
   .banner-grass,
   .doghouse-img,
-  .speech-bubble,
   .heart-bubble {
     display: none !important;
   }

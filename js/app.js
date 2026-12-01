@@ -13,33 +13,6 @@
   const MAX_HINTS = 3;
   const MAX_MISTAKES = 3;
 
-  const LUCKY_LINES = {
-    welcome: ['来玩数独吧！', '一起动动脑～', 'Lucky 陪你玩！'],
-    pet: [
-      '汪！再摸摸～',
-      '开心摇尾巴中～',
-      '蹭蹭你！❤',
-      '手气变好啦！',
-      '给你比小狗心❤',
-    ],
-    sleepPet: [
-      '呼噜…再睡五分钟',
-      'zzZ…梦到大骨头',
-      '悄悄陪着你…zzZ',
-    ],
-    newGame: ['新棋盘好啦！', '加油一定行！', '开局顺利～汪！'],
-    good: ['填得好准！', '好聪明呀！', '真棒继续保持！'],
-    unit: ['完成一整组啦🎉', 'Lucky 给你鼓掌！', '行云流水！🌸'],
-    mistake: ['小失误再想想～', '没关系慢慢看！', '换个数字试试～'],
-    hint: ['提示来咯！💡', '偷偷帮你找一个'],
-    win: ['通关啦！最棒🏆', '狂摇尾巴点赞！'],
-    paused: ['休息喝口水吧～'],
-  };
-
-  function pick(list) {
-    return list[Math.floor(Math.random() * list.length)];
-  }
-
   // ==================== APPLICATION STATE ====================
   let game = null;
   let stats = Store.loadStats();
@@ -49,7 +22,6 @@
   let timerHandle = null;
   let pendingConfirmAction = null;
   let toastTimer = null;
-  let speechTimer = null;
 
   Sound.setEnabled(settings.soundEnabled);
 
@@ -86,7 +58,6 @@
     heroDogBtn: document.getElementById('heroDogBtn'),
     sitDogBtn: document.getElementById('sitDogBtn'),
     sleepDogBtn: document.getElementById('sleepDogBtn'),
-    luckySpeech: document.getElementById('luckySpeech'),
 
     openMenuBtn: document.getElementById('openMenuBtn'),
     toast: document.getElementById('toast'),
@@ -192,35 +163,16 @@
     }, duration || 2100);
   }
 
-  function luckySay(msg, alsoToastOnMobile) {
-    el.luckySpeech.textContent = msg;
-    el.luckySpeech.classList.remove('pop');
-    void el.luckySpeech.offsetWidth;
-    el.luckySpeech.classList.add('pop');
-
-    clearTimeout(speechTimer);
-    speechTimer = setTimeout(() => {
-      if (game && game.status === 'playing') {
-        el.luckySpeech.textContent = '来玩数独吧！';
-      }
-    }, 4500);
-
-    if (alsoToastOnMobile && window.innerWidth < 860) {
-      showToast(`🐶 ${msg}`, 1800);
-    }
-  }
-
   function petLucky(btnEl, isSleeping) {
     Sound.pet();
     settings.petCount = (settings.petCount || 0) + 1;
     Store.saveSettings(settings);
 
-    btnEl.classList.remove('pet-bounce');
-    void btnEl.offsetWidth;
-    btnEl.classList.add('pet-bounce');
-
-    const line = isSleeping ? pick(LUCKY_LINES.sleepPet) : pick(LUCKY_LINES.pet);
-    luckySay(line, true);
+    if (isSleeping) {
+      btnEl.classList.remove('pet-bounce');
+      void btnEl.offsetWidth;
+      btnEl.classList.add('pet-bounce');
+    }
   }
 
   function burstConfetti() {
@@ -273,7 +225,6 @@
     Store.saveGame(game);
     startTimer();
     renderAll();
-    luckySay(pick(LUCKY_LINES.newGame), false);
   }
 
   function findInitialFocusCell(board) {
@@ -347,12 +298,10 @@
       game.status = 'paused';
       stopTimer();
       Store.saveGame(game);
-      luckySay(pick(LUCKY_LINES.paused), false);
     } else {
       game.status = 'playing';
       startTimer();
       Store.saveGame(game);
-      luckySay('回来啦！继续加油～', false);
     }
     renderControls();
   }
@@ -491,7 +440,6 @@
 
       if (newlyCompleted.length > 0) {
         Sound.unitComplete();
-        luckySay(pick(LUCKY_LINES.unit), false);
       } else {
         Sound.place();
       }
@@ -512,8 +460,6 @@
 
       if (settings.mistakeLimitEnabled && game.mistakes >= game.maxMistakes) {
         handleLose();
-      } else {
-        luckySay(pick(LUCKY_LINES.mistake), false);
       }
     }
   }
@@ -602,7 +548,7 @@
     }
 
     Sound.hint();
-    luckySay(pick(LUCKY_LINES.hint), true);
+    if (window.innerWidth < 860) showToast('已使用一次提示', 1800);
     Store.saveGame(game);
     renderAll();
 
@@ -642,7 +588,6 @@
     Sound.win();
     burstConfetti();
     renderAll();
-    luckySay(pick(LUCKY_LINES.win), false);
 
     // Populate Victory Modal
     const diffInfo = Engine.DIFFICULTIES[game.difficulty] || Engine.DIFFICULTIES.medium;
@@ -681,7 +626,7 @@
     closeModal('loseModal');
     startTimer();
     renderAll();
-    luckySay('Lucky 续命成功！加油冲呀～💖', true);
+    if (window.innerWidth < 860) showToast('已续命，可以继续本局', 1800);
   }
 
   function animateCell(idx, className) {
@@ -960,8 +905,12 @@
     el.undoBtn.addEventListener('click', handleUndo);
 
     // Petting Lucky!
-    el.heroDogBtn.addEventListener('click', () => petLucky(el.heroDogBtn, false));
-    el.sitDogBtn.addEventListener('click', () => petLucky(el.sitDogBtn, false));
+    for (const button of [el.heroDogBtn, el.sitDogBtn]) {
+      const pet = new window.LuckyPet(button);
+      button.addEventListener('click', () => {
+        if (pet.play('Petting')) petLucky(button, false);
+      });
+    }
     el.sleepDogBtn.addEventListener('click', () => petLucky(el.sleepDogBtn, true));
 
     // Records card & Menu button
@@ -1121,6 +1070,7 @@
 
     // Keyboard shortcuts (Desktop)
     document.addEventListener('keydown', (e) => {
+      if (e.key === ' ' && e.target.closest?.('.dog-pet-btn')) return;
       // Ignore shortcuts while typing in sync input
       if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
 
@@ -1211,13 +1161,9 @@
       renderAll();
       if (game.status === 'playing') {
         startTimer();
-        luckySay('欢迎回来汪！', false);
-      } else {
-        luckySay('点继续就能玩哦～', false);
       }
     } else {
       createFreshGame('medium');
-      luckySay(pick(LUCKY_LINES.welcome), false);
     }
   }
 
