@@ -1869,6 +1869,10 @@ button {
     gap: 8px;
     padding: 8px 12px 10px;
     flex: 1;
+    /* Shared column width so board, buttons, status bar & tools always align */
+    width: 100%;
+    max-width: calc(var(--mobile-col, 440px) + 24px);
+    margin-inline: auto;
   }
 
   .col-left,
@@ -2168,7 +2172,7 @@ button {
   .in-game .main-grid { gap: 5px; padding-block-start: 5px; }
   .in-game .actions-group .btn { padding-block: 4px; }
   .in-game .status-bar { padding-block: 3px; }
-  .in-game .board-frame { max-width: clamp(240px, calc(100dvh - 336px - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 440px); }
+  .in-game .main-grid { --mobile-col: clamp(240px, calc(100dvh - 336px - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 440px); }
   .in-game .numpad { gap: 5px; }
   .in-game .num-btn { height: 40px; }
   .in-game .tool-btn { flex-direction: row; min-height: 40px; padding-block: 4px; }
