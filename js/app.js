@@ -921,7 +921,47 @@
   }
 
   // ==================== EVENT BINDINGS ====================
+  function bindPetWinGesture() {
+    const requiredTaps = 10;
+    const maxGapMs = 350;
+    const windowMs = 2200;
+    const taps = [];
+    let lastDog = null;
+
+    function reset() {
+      taps.length = 0;
+      lastDog = null;
+    }
+
+    document.addEventListener('keydown', reset, true);
+    document.addEventListener('visibilitychange', reset);
+    window.addEventListener('blur', reset);
+    // Capture every click, including taps during an ongoing petting animation.
+    document.addEventListener('click', event => {
+      const dog = event.target.closest?.('button');
+      if ((dog !== el.heroDogBtn && dog !== el.sitDogBtn) || event.detail === 0 ||
+          event.button !== 0 || game?.status !== 'playing' || isAnyModalOpen()) {
+        reset();
+        return;
+      }
+
+      const now = event.timeStamp;
+      if (dog !== lastDog || now - taps[taps.length - 1] > maxGapMs) reset();
+      lastDog = dog;
+      while (taps.length && now - taps[0] > windowMs) taps.shift();
+      taps.push(now);
+      if (taps.length !== requiredTaps) return;
+
+      reset();
+      game.board = game.solution.slice();
+      game.notes = game.board.map(() => []);
+      game.undoStack = [];
+      handleWin();
+    }, true);
+  }
+
   function bindEvents() {
+    bindPetWinGesture();
     // Primary action buttons
     el.continueBtn.addEventListener('click', () => {
       Sound.click();
